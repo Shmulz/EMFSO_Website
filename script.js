@@ -18,6 +18,16 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // Shrink the sticky header's logo on scroll (same pattern as the Home State Inspections site)
+  var siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    var updateHeaderScroll = function () {
+      siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+    };
+    updateHeaderScroll();
+    window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+  }
+
   // Hero slideshow (home page)
   var slides = document.querySelectorAll('.hero-slide');
   if (slides.length > 1) {

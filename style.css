@@ -155,11 +155,14 @@ section{ padding: 76px 0; }
   background: var(--card); border-bottom: 1px solid var(--line);
   box-shadow: var(--shadow-sm);
 }
-.header-inner{ display:flex; align-items:center; justify-content:space-between; gap:20px; padding: 12px 24px; max-width:1160px; margin:0 auto; }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; gap:20px; padding: 12px 24px; max-width:1160px; margin:0 auto; transition: padding 0.25s ease; }
 .logo{ display:flex; align-items:center; gap:12px; flex-shrink:0; }
-.logo img{ height: 128px; width:auto; }
+.logo img{ height: 128px; width:auto; transition: height 0.25s ease; }
+.site-header.scrolled .header-inner{ padding: 7px 24px; }
+.site-header.scrolled .logo img{ height: 60px; }
 @media (max-width: 600px){
   .logo img{ height: 76px; }
+  .site-header.scrolled .logo img{ height: 46px; }
 }
 .logo-word{ font-family: var(--font-display); font-size: 22px; letter-spacing:0.01em; color: var(--blue-deep); }
 :root[data-theme="dark"] .logo-word{ color: var(--ink); }
